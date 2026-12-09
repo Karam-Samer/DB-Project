@@ -6,7 +6,6 @@ alter session set "_oracle_script"=true;
 create user manager_user identified by manager_123;
 grant manager_role to manager_user;
 
-
 -- -----------------------------------------------------
 -- Part 2 - Run as: MANAGER_USER connection
 -- -----------------------------------------------------

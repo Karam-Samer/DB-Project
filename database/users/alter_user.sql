@@ -1,3 +1,5 @@
+-- Part (c): run as MANAGER_USER, all in the same session
+
 ALTER USER USER2 IDENTIFIED BY new_password123;
 
 ALTER USER USER2 ACCOUNT LOCK;
@@ -8,6 +10,8 @@ ALTER USER USER2 DEFAULT TABLESPACE USERS;
 
 ALTER USER USER2 QUOTA 100M ON USERS;
 
+-- current session's username, SID and SERIAL#
 SELECT username, sid, serial#
 FROM SYS.V_$SESSION
 WHERE sid = TO_NUMBER(SYS_CONTEXT('USERENV', 'SID'));
+
